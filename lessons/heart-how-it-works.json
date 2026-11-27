@@ -1,0 +1,123 @@
+{
+ "title": "YOUR HEART",
+ "subject": "Science",
+ "subtitle": "Grade 3",
+ "byline": "Khaled Dawod",
+ "scenes": [
+  {
+   "say": "Hi friends! Today we learn about your heart.",
+   "pose": "wave",
+   "big_title": true,
+   "board": [
+    {
+     "t": "heading",
+     "text": "Your heart",
+     "at": 0.3
+    }
+   ]
+  },
+  {
+   "say": "Your heart is a muscle. It is about the size of your fist.",
+   "pose": "point",
+   "board": [
+    {
+     "t": "heading",
+     "text": "What is a heart?",
+     "at": 0
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "A strong muscle",
+      "About the size of your fist"
+     ],
+     "at": 1.2,
+     "spread": true
+    }
+   ]
+  },
+  {
+   "say": "The heart pumps blood around your body. Blood carries oxygen to every part of you.",
+   "pose": "point",
+   "board": [
+    {
+     "t": "heading",
+     "text": "What does it do?",
+     "at": 0
+    },
+    {
+     "t": "flow",
+     "items": [
+      "Heart",
+      "Blood",
+      "Whole body"
+     ],
+     "at": 1.2,
+     "spread": true
+    }
+   ]
+  },
+  {
+   "say": "Blood picks up oxygen in your lungs. Then the heart pumps it to the rest of your body.",
+   "pose": "point",
+   "board": [
+    {
+     "t": "heading",
+     "text": "Getting oxygen",
+     "at": 0
+    },
+    {
+     "t": "flow",
+     "items": [
+      "Lungs",
+      "Heart",
+      "Body"
+     ],
+     "at": 1.2,
+     "spread": true
+    }
+   ]
+  },
+  {
+   "say": "Your heart beats all day and all night, even when you sleep. When you run, it beats faster.",
+   "pose": "point",
+   "board": [
+    {
+     "t": "heading",
+     "text": "Beat, beat, beat",
+     "at": 0
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "Beats day and night",
+      "Running makes it faster"
+     ],
+     "at": 1.2,
+     "spread": true
+    }
+   ]
+  },
+  {
+   "say": "Be kind to your heart. Move your body, eat healthy food, and sleep well. See you next time!",
+   "pose": "thumb",
+   "board": [
+    {
+     "t": "heading",
+     "text": "Be kind to your heart",
+     "at": 0
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "Move your body",
+      "Eat healthy food",
+      "Sleep well"
+     ],
+     "at": 1.0,
+     "spread": true
+    }
+   ]
+  }
+ ]
+}
