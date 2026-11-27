@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Original cartoon teacher character, drawn as SVG layers.
 usage: gen_character.py OUTDIR [--png]   writes OUTDIR/svg/*.svg, character-sheet.svg and (with --png, needs google-chrome) OUTDIR/png/*.png"""
-import sys, os, subprocess
+import shutil, sys, os, subprocess
 OL="#2b1a16"
 DEFS='''<defs>
 <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3c6a0"/><stop offset="1" stop-color="#dba074"/></linearGradient>
@@ -88,5 +88,5 @@ def main():
     if "--png" in sys.argv:
         os.makedirs(out+"/png",exist_ok=True)
         for k in L:
-            subprocess.run(["google-chrome","--headless","--no-sandbox","--disable-gpu","--hide-scrollbars","--default-background-color=00000000","--force-device-scale-factor=2",f"--screenshot={out}/png/{k}.png",f"--window-size={W},{H}",f"file://{os.path.abspath(out)}/svg/{k}.svg"],check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+            subprocess.run([os.environ.get("CHROME") or shutil.which("google-chrome") or "google-chrome","--headless","--no-sandbox","--disable-gpu","--hide-scrollbars","--default-background-color=00000000","--force-device-scale-factor=2",f"--screenshot={out}/png/{k}.png",f"--window-size={W},{H}",f"file://{os.path.abspath(out)}/svg/{k}.svg"],check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
 main()
