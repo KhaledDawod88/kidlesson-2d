@@ -1,0 +1,134 @@
+{
+ "title": "AREA",
+ "subtitle": "Grade 3",
+ "byline": "Khaled Dawod",
+ "scenes": [
+  {
+   "say": "Hi friends! Today we learn about area.",
+   "board": [
+    {
+     "t": "heading",
+     "text": "What is AREA?",
+     "at": 0.3
+    }
+   ],
+   "pose": "wave",
+   "big_title": true
+  },
+  {
+   "say": "Area is the amount of space inside a flat shape. We measure it by counting squares.",
+   "board": [
+    {
+     "t": "heading",
+     "text": "What is AREA?",
+     "at": 0
+    },
+    {
+     "t": "text",
+     "text": "Area = space inside a shape",
+     "at": 1.5,
+     "y": 190
+    },
+    {
+     "t": "grid",
+     "cols": 6,
+     "rows": 4,
+     "mode": "outline",
+     "at": 3.0
+    }
+   ],
+   "pose": "point"
+  },
+  {
+   "say": "This rectangle is six squares long and four squares wide. Each square is one square centimeter. Let us count them!",
+   "board": [
+    {
+     "t": "heading",
+     "text": "Count the squares",
+     "at": 0
+    },
+    {
+     "t": "grid",
+     "cols": 6,
+     "rows": 4,
+     "mode": "count",
+     "at": 4.2,
+     "fill_dur": 6.0
+    },
+    {
+     "t": "label",
+     "text": "length = 6 cm",
+     "where": "top",
+     "at": 1.0
+    },
+    {
+     "t": "label",
+     "text": "width = 4 cm",
+     "where": "side",
+     "at": 2.4
+    }
+   ],
+   "pose": "point"
+  },
+  {
+   "say": "Counting is slow. Here is a shortcut! Multiply the length by the width. Six times four is twenty four.",
+   "board": [
+    {
+     "t": "heading",
+     "text": "The shortcut",
+     "at": 0
+    },
+    {
+     "t": "eq",
+     "text": "Area = length x width",
+     "at": 1.5,
+     "y": 170
+    },
+    {
+     "t": "eq",
+     "text": "Area = 6 x 4",
+     "at": 5.0,
+     "y": 260
+    },
+    {
+     "t": "eq",
+     "text": "Area = 24",
+     "at": 8.2,
+     "y": 350,
+     "hl": true
+    }
+   ],
+   "pose": "point"
+  },
+  {
+   "say": "The area is twenty four square centimeters. Great job! See you next time.",
+   "board": [
+    {
+     "t": "heading",
+     "text": "Answer",
+     "at": 0
+    },
+    {
+     "t": "grid",
+     "cols": 6,
+     "rows": 4,
+     "mode": "full",
+     "at": 0
+    },
+    {
+     "t": "eq",
+     "text": "Area = 24 cm\u00b2",
+     "at": 1.2,
+     "y": 528,
+     "hl": true
+    },
+    {
+     "t": "check",
+     "at": 2.8
+    }
+   ],
+   "pose": "thumb"
+  }
+ ],
+ "subject": "Math"
+}
