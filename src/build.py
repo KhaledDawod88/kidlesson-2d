@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Lesson JSON -> narrated 2D animated mp4.  usage: build.py lessons/x.json out.mp4 [--fps 20] [--preview N]
 Voice: ffmpeg flite filter (free, offline). Frames: Pillow, 2x supersampled. Video: ffmpeg."""
-import json, sys, math, wave, subprocess, os, struct, random
+import json, sys, math, wave, subprocess, os, struct, random, tempfile, glob as _glob
+TMP=os.environ.get('KIDLESSON_TMP') or os.path.join(tempfile.gettempdir(),'_k')
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 W, H, S = 1280, 720, 2
@@ -213,29 +214,31 @@ def main():
     lesson=json.load(open(sys.argv[1])); out=sys.argv[2]
     fps=int(sys.argv[sys.argv.index("--fps")+1]) if "--fps" in sys.argv else 20
     prev=int(sys.argv[sys.argv.index("--preview")+1]) if "--preview" in sys.argv else None
-    os.makedirs("/tmp/_k",exist_ok=True); 
+    os.makedirs(TMP,exist_ok=True)
     tl=[]; wavs=[]; t0=0
     for i,sc in enumerate(lesson["scenes"]):
-        p=f"/tmp/_k/s{i}.wav"; tts(sc["say"],p); env,sd=wav_env(p,fps)
+        p=os.path.join(TMP,f"s{i}.wav"); tts(sc["say"],p); env,sd=wav_env(p,fps)
         pre=0.4; dur=pre+sd+0.7; sc["_pre"]=pre; sc["_dur"]=dur; sc["_env"]=env; tl.append((t0,dur)); t0+=dur
         # pad audio
-        subprocess.run(["ffmpeg","-v","error","-y","-i",p,"-af",f"adelay={int(pre*1000)}:all=1,apad=whole_dur={dur}","/tmp/_k/p%d.wav"%i],check=True)
-    subprocess.run("ffmpeg -v error -y "+" ".join(f"-i /tmp/_k/p{i}.wav" for i in range(len(tl)))+f" -filter_complex 'concat=n={len(tl)}:v=0:a=1' /tmp/_k/all.wav",shell=True,check=True)
+        subprocess.run(["ffmpeg","-v","error","-y","-i",p,"-af",f"adelay={int(pre*1000)}:all=1,apad=whole_dur={dur}",os.path.join(TMP,"p%d.wav"%i)],check=True)
+    cmd=["ffmpeg","-v","error","-y"]
+    for i in range(len(tl)): cmd+=["-i",os.path.join(TMP,f"p{i}.wav")]
+    subprocess.run(cmd+["-filter_complex",f"concat=n={len(tl)}:v=0:a=1",os.path.join(TMP,"all.wav")],check=True)
     total=t0; nf=int(total*fps); print("duration",total,"frames",nf,flush=True)
-    if not os.environ.get("RESUME"): os.system("rm -f /tmp/_k/f_*.png")
+    if not os.environ.get("RESUME"): [os.remove(x) for x in _glob.glob(os.path.join(TMP,"f_*.png"))]
     idxs=range(nf)
     if prev: idxs=[int(x) for x in np.linspace(0,nf-1,prev)]
     for n in idxs:
-        if os.environ.get("RESUME") and os.path.exists(f"/tmp/_k/f_{n:05d}.png"): continue
+        if os.environ.get("RESUME") and os.path.exists(os.path.join(TMP,f"f_{n:05d}.png")): continue
         t=n/fps; si=max(j for j,(s,_) in enumerate(tl) if s<=t); sc=lesson["scenes"][si]; lt=t-tl[si][0]
         ei=int((lt-sc["_pre"])*fps); m=sc["_env"][ei] if 0<=ei<len(sc["_env"]) else 0
         mouth=min(1,m*1.6)
         cap=captions(sc["say"],lt-sc["_pre"],sc["_dur"]-sc["_pre"]-0.7) if lt>=sc["_pre"] else ""
         im=render((sc,lt,mouth,lesson,lesson["byline"],cap if cap else " ",t))
-        im.save(f"/tmp/_k/f_{n:05d}.png")
+        im.save(os.path.join(TMP,f"f_{n:05d}.png"))
         if n%100==0: print("frame",n,flush=True)
     if prev: return
-    subprocess.run(["ffmpeg","-v","error","-y","-framerate",str(fps),"-i","/tmp/_k/f_%05d.png","-i","/tmp/_k/all.wav",
+    subprocess.run(["ffmpeg","-v","error","-y","-framerate",str(fps),"-i",os.path.join(TMP,"f_%05d.png"),"-i",os.path.join(TMP,"all.wav"),
         "-c:v","libx264","-pix_fmt","yuv420p","-crf","20","-af","acompressor=threshold=-21dB:ratio=3:attack=5:release=120,loudnorm=I=-14:TP=-1.5:LRA=7","-ar","44100","-c:a","aac","-b:a","160k","-shortest",out],check=True)
     print("done",out)
 if __name__=="__main__": main()
