@@ -7,7 +7,7 @@ A free tool that turns a small lesson file (JSON) into a short narrated cartoon 
 Use it when you want a quick, free, offline lesson video and you are happy with a simple 2D cartoon look. If you want real 3D animation, use the sister repo `kidlesson-flow`, which prepares prompts for Google Flow.
 
 ## How to use it in 3 steps
-1. Install: `pip install pillow numpy piper-tts`, have `ffmpeg` and `google-chrome` on your PATH, and download one Piper English voice (`.onnx` and `.onnx.json`) from https://huggingface.co/rhasspy/piper-voices into a folder named `voices/`. Without a voice the tool falls back to ffmpeg's built-in flite voice (robotic).
+1. Install: `pip install pillow numpy piper-tts`, have `ffmpeg` and `google-chrome` on your PATH, and download the default voice, Piper "Ryan" (US male, clear and calm): `en_US-ryan-medium.onnx` and `en_US-ryan-medium.onnx.json` from https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/ryan/medium into a folder named `voices/`. The tool uses the first voice it finds in `voices/`; set `PIPER_MODEL` to use another. Without a voice the tool falls back to ffmpeg's built-in flite voice (robotic).
 2. Copy `lessons/heart-how-it-works.json`, change the title, subject and scenes (what the teacher says, what shows on the board).
 3. Run `python3 src/build.py lessons/your-lesson.json out.mp4`. The first run draws the character from the SVG files in `assets/svg`.
 
